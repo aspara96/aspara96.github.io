@@ -136,6 +136,17 @@ function hasPeriod(place) {
   return !!(place.startDate || place.endDate);
 }
 
+// ---------- 営業時間 ----------
+// openTime / closeTime は "HH:MM"。未設定は空文字、または項目なし。表示専用で、絞り込みには使わない。
+// 深夜営業（例: 18:00 〜 02:00）があるため、前後関係はチェックしない。
+
+function formatHoursLabel(place) {
+  if (place.openTime && place.closeTime) return place.openTime + ' 〜 ' + place.closeTime;
+  if (place.openTime) return place.openTime + ' から';
+  if (place.closeTime) return place.closeTime + ' まで';
+  return '';
+}
+
 // ---------- 定休日 ----------
 // closedDays は曜日番号の配列（0=日曜 〜 6=土曜）。未設定の場合は空配列、または項目なし。
 

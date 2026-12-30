@@ -22,7 +22,7 @@
       <button type="button" id="navMenuBtn" class="nav-menu-btn" aria-label="メニュー" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
       <nav id="navMenu" class="nav-menu" hidden>
         <a href="index.html">ホーム</a>
-        <a href="list.html">登録済み行き先一覧</a>
+        <a href="list.html">行き先一覧</a>
         <a href="add.html">行き先登録</a>
         <a href="categories.html">カテゴリー設定</a>
         <a href="help.html">使い方</a>
@@ -34,11 +34,11 @@
       <p class="hint">地図を直接タップすると、その場所の住所が自動入力されます。</p>
 
       <form id="placeForm" class="add-form">
-        <label for="placeName">登録名
+        <label for="placeName">登録名（必須）
           <input type="text" id="placeName" required placeholder="例: 京都 清水寺">
         </label>
 
-        <label for="placeAddress">住所・地名（任意）
+        <label for="placeAddress">住所・地名
           <div class="search-row">
             <div class="input-clear-wrap">
               <input type="text" id="placeAddress" placeholder="例: 京都府京都市東山区清水1丁目294">
@@ -50,11 +50,11 @@
         <ul id="searchResults" class="search-results"></ul>
         <p class="hint">住所を入力すると自動的に地図にピンが立ちます。地名などで検索して候補から選ぶこともできます。まだ場所が決まっていない場合は、住所を空欄のまま登録できます（地図には表示されず、一覧画面でのみ管理されます）。</p>
 
-        <label for="placeUrl">参考URL（任意）
+        <label for="placeUrl">参考URL
           <input type="url" id="placeUrl" placeholder="https://...">
         </label>
 
-        <label for="placeCategory">カテゴリー（任意）
+        <label for="placeCategory">カテゴリー
           <select id="placeCategory">
             <option value="">選択しない</option>
           </select>
@@ -62,26 +62,17 @@
         <p class="hint">カテゴリーの追加・編集は<a href="categories.html">カテゴリー設定</a>から行えます。</p>
 
         <div class="date-range">
-          <label for="startDate">開始日（任意）
+          <label for="startDate">開始日
             <input type="date" id="startDate">
           </label>
-          <label for="endDate">終了日（任意）
+          <label for="endDate">終了日
             <input type="date" id="endDate">
           </label>
         </div>
         <p class="hint">開始日・終了日はどちらか一方だけの入力もできます。</p>
 
-        <div class="date-range">
-          <label for="openTime">開店時間（任意）
-            <input type="time" id="openTime">
-          </label>
-          <label for="closeTime">閉店時間（任意）
-            <input type="time" id="closeTime">
-          </label>
-        </div>
-
         <fieldset class="weekday-group">
-          <legend>定休日（任意）</legend>
+          <legend>定休日</legend>
           <div class="weekday-options">
             <label><input type="checkbox" name="closedDays" value="1">月</label>
             <label><input type="checkbox" name="closedDays" value="2">火</label>
@@ -93,7 +84,16 @@
           </div>
         </fieldset>
 
-        <label for="placeMemo">メモ（任意）
+        <div class="date-range">
+          <label for="openTime">開店時間
+            <input type="time" id="openTime">
+          </label>
+          <label for="closeTime">閉店時間
+            <input type="time" id="closeTime">
+          </label>
+        </div>
+
+        <label for="placeMemo">メモ
           <textarea id="placeMemo" rows="3" placeholder="行きたい理由など"></textarea>
         </label>
 

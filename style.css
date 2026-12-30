@@ -574,6 +574,21 @@ button, input, textarea, select { font-family: inherit; font-size: 16px; }
 .date-range { display: flex; gap: 10px; }
 .date-range label { flex: 1; min-width: 0; }
 
+.weekday-group { margin: 0; padding: 0; border: none; min-width: 0; }
+.weekday-group legend { padding: 0; margin-bottom: 5px; font-size: 13px; font-weight: 500; color: var(--color-text-muted); }
+.weekday-options { display: flex; gap: 4px; }
+.add-form .weekday-options label {
+  flex: 1;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.weekday-options input { margin: 0; width: 18px; height: 18px; accent-color: var(--color-gold); }
+
 #saveBtn {
   padding: 13px;
   border: none;

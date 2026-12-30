@@ -302,6 +302,8 @@
         startDate: typeof item.startDate === 'string' ? item.startDate : '',
         endDate: typeof item.endDate === 'string' ? item.endDate : '',
         closedDays: normalizeClosedDays(item.closedDays),
+        openTime: typeof item.openTime === 'string' ? item.openTime : '',
+        closeTime: typeof item.closeTime === 'string' ? item.closeTime : '',
         memo: typeof item.memo === 'string' ? item.memo : '',
         url: typeof item.url === 'string' ? item.url : '',
         categoryId: categoryId,
@@ -410,6 +412,14 @@
       periodEl.className = 'place-period';
       periodEl.textContent = formatPeriodLabel(p);
       infoEl.appendChild(periodEl);
+
+      var hoursLabel = formatHoursLabel(p);
+      if (hoursLabel) {
+        var hoursEl = document.createElement('span');
+        hoursEl.className = 'place-period';
+        hoursEl.textContent = hoursLabel;
+        infoEl.appendChild(hoursEl);
+      }
 
       li.appendChild(infoEl);
 

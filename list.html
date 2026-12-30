@@ -54,6 +54,13 @@
         <div class="section-header">
           <h2>行き先</h2>
           <span id="placeCount">(0)</span>
+          <select id="sortSelect" class="sort-select" aria-label="並び順">
+            <option value="startDate">開始日</option>
+            <option value="endDate" selected>終了日</option>
+            <option value="openTime">開店時間</option>
+            <option value="closeTime">閉店時間</option>
+            <option value="category">カテゴリー</option>
+          </select>
         </div>
         <ul id="placeList" class="place-list"></ul>
       </section>

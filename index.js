@@ -134,7 +134,7 @@
     els.mapSearchDeleteBtn.addEventListener('click', function () {
       els.mapSearchQuery.value = '';
       els.mapSearchResults.innerHTML = ''; // 検索結果も閉じる
-      map.setView(INITIAL_MAP_CENTER, INITIAL_MAP_ZOOM);
+      showInitialView();
     });
 
     // 日付の変更では、現在の地図の表示範囲（パン・ズーム）を維持する
@@ -214,13 +214,29 @@
       marker.bindPopup(buildPopupContent(p));
     });
 
-    if (fitBoundsToResults && dateFilteredPlaces.length > 0) {
-      var bounds = L.latLngBounds(dateFilteredPlaces.map(function (p) { return [p.lat, p.lng]; }));
-      map.fitBounds(bounds.pad(0.3), { maxZoom: 12 });
+    if (fitBoundsToResults) {
+      fitMapToPlaces(dateFilteredPlaces);
     }
 
     // fitBounds で表示範囲が変わらない場合に備えて明示的にも呼ぶ
     updateVisibleList();
+  }
+
+  // 指定した行き先がすべて収まるように表示範囲を合わせる（0件なら何もしない）
+  function fitMapToPlaces(targets) {
+    if (targets.length === 0) return;
+    var bounds = L.latLngBounds(targets.map(function (p) { return [p.lat, p.lng]; }));
+    map.fitBounds(bounds.pad(0.3), { maxZoom: 12 });
+  }
+
+  // 初回表示と同じ表示範囲にする。初回は日付・カテゴリーの指定がないため、
+  // 絞り込み中でも全ての行き先を基準にする。行き先がなければ東京中心のまま。
+  function showInitialView() {
+    if (places.length === 0) {
+      map.setView(INITIAL_MAP_CENTER, INITIAL_MAP_ZOOM);
+      return;
+    }
+    fitMapToPlaces(places);
   }
 
   function buildPopupContent(p) {

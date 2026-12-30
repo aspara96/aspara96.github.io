@@ -254,6 +254,14 @@
     datesEl.textContent = formatPeriodLabel(p);
     wrap.appendChild(datesEl);
 
+    var hoursLabel = formatHoursLabel(p);
+    if (hoursLabel) {
+      var hoursEl = document.createElement('span');
+      hoursEl.className = 'popup-place-dates';
+      hoursEl.textContent = hoursLabel;
+      wrap.appendChild(hoursEl);
+    }
+
     return wrap;
   }
 
@@ -338,6 +346,14 @@
       periodEl.className = 'place-period';
       periodEl.textContent = formatPeriodLabel(p);
       infoEl.appendChild(periodEl);
+
+      var hoursLabel = formatHoursLabel(p);
+      if (hoursLabel) {
+        var hoursEl = document.createElement('span');
+        hoursEl.className = 'place-period';
+        hoursEl.textContent = hoursLabel;
+        infoEl.appendChild(hoursEl);
+      }
 
       li.appendChild(infoEl);
 

@@ -75,19 +75,18 @@
     nameEl.textContent = place.name;
     card.appendChild(nameEl);
 
-    var periodEl = document.createElement('div');
-    periodEl.className = 'detail-period' + (hasPeriod(place) ? '' : ' no-period-badge');
-    periodEl.textContent = formatPeriodLabel(place);
-    card.appendChild(periodEl);
-
-    var hoursLabel = formatHoursLabel(place);
-    if (hoursLabel) {
-      card.appendChild(buildTextRow('営業時間', hoursLabel));
+    if (hasPeriod(place)) {
+      card.appendChild(buildTextRow('期間', formatPeriodLabel(place)));
     }
 
     var closedLabel = formatClosedDays(place);
     if (closedLabel) {
       card.appendChild(buildTextRow('定休日', closedLabel));
+    }
+
+    var hoursLabel = formatHoursLabel(place);
+    if (hoursLabel) {
+      card.appendChild(buildTextRow('営業時間', hoursLabel));
     }
 
     if (place.categoryId) {

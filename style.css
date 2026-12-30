@@ -698,25 +698,6 @@ button, input, textarea, select { font-family: inherit; font-size: 16px; }
   overflow-wrap: break-word;
 }
 
-.detail-period {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  align-self: flex-start;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--color-teal);
-  color: var(--color-teal);
-  background: rgba(58, 125, 123, 0.08);
-}
-.detail-period.no-period-badge {
-  border-color: var(--color-gold);
-  color: var(--color-gold-dark);
-  background: rgba(192, 138, 46, 0.08);
-}
-
 .detail-row { display: flex; flex-direction: column; gap: 4px; }
 .detail-label { font-size: 12px; color: var(--color-text-muted); font-weight: 500; }
 .detail-value { font-size: 14px; color: var(--color-text); overflow-wrap: break-word; }

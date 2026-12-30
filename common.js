@@ -233,6 +233,28 @@ function compareDateAscEmptyLast(dateA, dateB) {
   return 0; // どちらも未設定
 }
 
+// ---------- 並び替えプルダウン（地図画面の下部リスト・行き先一覧で共通） ----------
+// いずれも昇順で、値が未設定の行き先は最後。同じ値の場合は終了日→開始日の順。
+
+function getSortValue(p, key, categories) {
+  if (key === 'category') {
+    // カテゴリー設定画面で並べた順
+    var index = categories.indexOf(findCategoryById(categories, p.categoryId));
+    return index === -1 ? '' : String(1000 + index);
+  }
+  var value = p[key] || '';
+  // 閉店時間が開店時間より前の場合は翌日扱い（例: 18:00〜02:00 の閉店は 26:00）
+  if (key === 'closeTime' && value && p.openTime && value < p.openTime) {
+    return (Number(value.slice(0, 2)) + 24) + value.slice(2);
+  }
+  return value;
+}
+
+function comparePlacesByKey(a, b, key, categories) {
+  // compareDateAscEmptyLast は文字列の昇順（空は最後）の比較なので、日付以外にも使える
+  return compareDateAscEmptyLast(getSortValue(a, key, categories), getSortValue(b, key, categories)) || comparePlaces(a, b);
+}
+
 // ---------- 地図ピン ----------
 
 // 保存済みの場所用ピン（涙型）。colorClass には getPinColorClass() の戻り値を渡す。

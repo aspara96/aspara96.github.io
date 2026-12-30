@@ -136,8 +136,35 @@ function hasPeriod(place) {
   return !!(place.startDate || place.endDate);
 }
 
+// ---------- 定休日 ----------
+// closedDays は曜日番号の配列（0=日曜 〜 6=土曜）。未設定の場合は空配列、または項目なし。
+
+var WEEKDAY_LABELS = ['日', '月', '火', '水', '木', '金', '土'];
+
+// 0〜6の整数だけを重複なく取り出し、月曜始まり（日曜は最後）で並べる
+function normalizeClosedDays(value) {
+  if (!Array.isArray(value)) return [];
+  return [1, 2, 3, 4, 5, 6, 0].filter(function (day) {
+    return value.indexOf(day) !== -1;
+  });
+}
+
+function isClosedOn(place, dateStr) {
+  var parts = dateStr.split('-');
+  var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  return normalizeClosedDays(place.closedDays).indexOf(date.getDay()) !== -1;
+}
+
+function formatClosedDays(place) {
+  var days = normalizeClosedDays(place.closedDays);
+  if (days.length === 0) return '';
+  return '毎週' + days.map(function (day) { return WEEKDAY_LABELS[day] + '曜'; }).join('・');
+}
+
 // dateStr が place の表示対象期間に含まれるかどうか
 function isActiveOn(place, dateStr) {
+  if (isClosedOn(place, dateStr)) return false; // 定休日は期間内でも対象外
+
   var hasStart = !!place.startDate;
   var hasEnd = !!place.endDate;
 

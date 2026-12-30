@@ -505,6 +505,7 @@ button, input, textarea, select { font-family: inherit; font-size: 16px; }
 .add-form input[type="text"],
 .add-form input[type="url"],
 .add-form input[type="date"],
+.add-form input[type="time"],
 .add-form select {
   height: 34px;
   padding: 0 12px;

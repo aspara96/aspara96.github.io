@@ -408,10 +408,12 @@
       nameEl.textContent = p.name;
       infoEl.appendChild(nameEl);
 
-      var periodEl = document.createElement('span');
-      periodEl.className = 'place-period';
-      periodEl.textContent = formatPeriodLabel(p);
-      infoEl.appendChild(periodEl);
+      if (hasPeriod(p)) {
+        var periodEl = document.createElement('span');
+        periodEl.className = 'place-period';
+        periodEl.textContent = formatPeriodLabel(p);
+        infoEl.appendChild(periodEl);
+      }
 
       var hoursLabel = formatHoursLabel(p);
       if (hoursLabel) {

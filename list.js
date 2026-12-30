@@ -301,6 +301,7 @@
         lng: typeof item.lng === 'number' ? item.lng : null,
         startDate: typeof item.startDate === 'string' ? item.startDate : '',
         endDate: typeof item.endDate === 'string' ? item.endDate : '',
+        closedDays: normalizeClosedDays(item.closedDays),
         memo: typeof item.memo === 'string' ? item.memo : '',
         url: typeof item.url === 'string' ? item.url : '',
         categoryId: categoryId,

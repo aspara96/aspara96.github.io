@@ -19,6 +19,7 @@
     locationFilter: document.getElementById('locationFilter'),
     placeList: document.getElementById('placeList'),
     placeCount: document.getElementById('placeCount'),
+    sortSelect: document.getElementById('sortSelect'),
     exportBtn: document.getElementById('exportBtn'),
     importBtn: document.getElementById('importBtn'),
     importFileInput: document.getElementById('importFileInput'),
@@ -70,6 +71,7 @@
     });
 
     els.categoryFilter.addEventListener('change', renderList);
+    els.sortSelect.addEventListener('change', renderList);
     els.locationFilter.addEventListener('change', renderList);
 
     els.exportBtn.addEventListener('click', onExport);
@@ -352,7 +354,9 @@
 
   function renderList() {
     var filtered = getFilteredPlaces();
-    var sorted = filtered.slice().sort(comparePlaces);
+    var sorted = filtered.slice().sort(function (a, b) {
+      return comparePlacesByKey(a, b, els.sortSelect.value, categories);
+    });
 
     els.placeCount.textContent = '(' + sorted.length + ')';
     els.placeList.innerHTML = '';

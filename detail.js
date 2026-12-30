@@ -80,6 +80,11 @@
     periodEl.textContent = formatPeriodLabel(place);
     card.appendChild(periodEl);
 
+    var closedLabel = formatClosedDays(place);
+    if (closedLabel) {
+      card.appendChild(buildTextRow('定休日', closedLabel));
+    }
+
     if (place.categoryId) {
       var category = findCategoryById(loadCategories(), place.categoryId);
       if (category) {

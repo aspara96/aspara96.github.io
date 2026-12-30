@@ -291,29 +291,6 @@
     renderPlaceList(visible);
   }
 
-  // ---------- 下部リストの並び替え ----------
-  // いずれも昇順で、値が未設定の行き先は最後。同じ値の場合は終了日→開始日の順。
-
-  function getSortValue(p, key) {
-    if (key === 'category') {
-      // カテゴリー設定画面で並べた順
-      var index = categories.indexOf(findCategoryById(categories, p.categoryId));
-      return index === -1 ? '' : String(1000 + index);
-    }
-    var value = p[key] || '';
-    // 閉店時間が開店時間より前の場合は翌日扱い（例: 18:00〜02:00 の閉店は 26:00）
-    if (key === 'closeTime' && value && p.openTime && value < p.openTime) {
-      return (Number(value.slice(0, 2)) + 24) + value.slice(2);
-    }
-    return value;
-  }
-
-  function compareBySelectedKey(a, b) {
-    var key = els.sortSelect.value;
-    // compareDateAscEmptyLast は文字列の昇順（空は最後）の比較なので、日付以外にも使える
-    return compareDateAscEmptyLast(getSortValue(a, key), getSortValue(b, key)) || comparePlaces(a, b);
-  }
-
   function renderPlaceList(visiblePlaces) {
     els.placeCount.textContent = '(' + visiblePlaces.length + ')';
     els.placeList.innerHTML = '';
@@ -334,7 +311,9 @@
       return;
     }
 
-    var sorted = visiblePlaces.slice().sort(compareBySelectedKey);
+    var sorted = visiblePlaces.slice().sort(function (a, b) {
+      return comparePlacesByKey(a, b, els.sortSelect.value, categories);
+    });
 
     sorted.forEach(function (p) {
       var li = document.createElement('li');

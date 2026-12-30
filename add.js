@@ -40,6 +40,8 @@
     endDate: document.getElementById('endDate'),
     memo: document.getElementById('placeMemo'),
     saveBtn: document.getElementById('saveBtn'),
+    openTime: document.getElementById('openTime'),
+    closeTime: document.getElementById('closeTime'),
     closedDays: document.querySelectorAll('input[name="closedDays"]'),
   };
 
@@ -156,6 +158,8 @@
     els.category.value = place.categoryId || '';
     els.startDate.value = place.startDate || '';
     els.endDate.value = place.endDate || '';
+    els.openTime.value = place.openTime || '';
+    els.closeTime.value = place.closeTime || '';
     setClosedDays(place.closedDays);
     els.memo.value = place.memo || '';
     updateAddressClearVisibility();
@@ -198,6 +202,8 @@
     els.category.value = sourcePlace.categoryId || '';
     els.startDate.value = sourcePlace.startDate || '';
     els.endDate.value = sourcePlace.endDate || '';
+    els.openTime.value = sourcePlace.openTime || '';
+    els.closeTime.value = sourcePlace.closeTime || '';
     setClosedDays(sourcePlace.closedDays);
     els.memo.value = sourcePlace.memo || '';
     updateAddressClearVisibility();
@@ -370,6 +376,8 @@
   function finishSave(name, address, lat, lng, startDate, endDate, url, categoryId) {
     var memo = els.memo.value.trim();
     var closedDays = getClosedDays();
+    var openTime = els.openTime.value;
+    var closeTime = els.closeTime.value;
     var places = loadPlaces();
 
     if (isEditMode) {
@@ -383,6 +391,8 @@
         startDate: startDate, // 空文字の場合あり
         endDate: endDate,     // 空文字の場合あり
         closedDays: closedDays,
+        openTime: openTime,
+        closeTime: closeTime,
         memo: memo,
         url: url,
         categoryId: categoryId, // 空文字の場合あり（未選択）
@@ -403,6 +413,8 @@
 
     places.push({
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      openTime: openTime,
+      closeTime: closeTime,
       closedDays: closedDays,
       name: name,
       address: address,

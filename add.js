@@ -40,6 +40,7 @@
     endDate: document.getElementById('endDate'),
     memo: document.getElementById('placeMemo'),
     saveBtn: document.getElementById('saveBtn'),
+    closedDays: document.querySelectorAll('input[name="closedDays"]'),
   };
 
   init();
@@ -155,6 +156,7 @@
     els.category.value = place.categoryId || '';
     els.startDate.value = place.startDate || '';
     els.endDate.value = place.endDate || '';
+    setClosedDays(place.closedDays);
     els.memo.value = place.memo || '';
     updateAddressClearVisibility();
 
@@ -166,6 +168,21 @@
       placeMarkerAt(place.lat, place.lng);
       map.setView([place.lat, place.lng], 15);
     }
+  }
+
+  // ---------- 定休日のチェックボックス ----------
+
+  function setClosedDays(value) {
+    var days = normalizeClosedDays(value);
+    Array.prototype.forEach.call(els.closedDays, function (box) {
+      box.checked = days.indexOf(Number(box.value)) !== -1;
+    });
+  }
+
+  function getClosedDays() {
+    return normalizeClosedDays(Array.prototype.filter.call(els.closedDays, function (box) {
+      return box.checked;
+    }).map(function (box) { return Number(box.value); }));
   }
 
   function getSaveLabel() {
@@ -181,6 +198,7 @@
     els.category.value = sourcePlace.categoryId || '';
     els.startDate.value = sourcePlace.startDate || '';
     els.endDate.value = sourcePlace.endDate || '';
+    setClosedDays(sourcePlace.closedDays);
     els.memo.value = sourcePlace.memo || '';
     updateAddressClearVisibility();
 
@@ -351,6 +369,7 @@
 
   function finishSave(name, address, lat, lng, startDate, endDate, url, categoryId) {
     var memo = els.memo.value.trim();
+    var closedDays = getClosedDays();
     var places = loadPlaces();
 
     if (isEditMode) {
@@ -363,6 +382,7 @@
         lng: lng, // 住所未設定の場合は null
         startDate: startDate, // 空文字の場合あり
         endDate: endDate,     // 空文字の場合あり
+        closedDays: closedDays,
         memo: memo,
         url: url,
         categoryId: categoryId, // 空文字の場合あり（未選択）
@@ -383,6 +403,7 @@
 
     places.push({
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      closedDays: closedDays,
       name: name,
       address: address,
       lat: lat, // 住所未設定の場合は null

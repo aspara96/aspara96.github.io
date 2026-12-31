@@ -142,8 +142,8 @@ function hasPeriod(place) {
 
 function formatHoursLabel(place) {
   if (place.openTime && place.closeTime) return place.openTime + ' 〜 ' + place.closeTime;
-  if (place.openTime) return place.openTime + ' から';
-  if (place.closeTime) return place.closeTime + ' まで';
+  if (place.openTime) return place.openTime + ' 〜';
+  if (place.closeTime) return '〜 ' + place.closeTime;
   return '';
 }
 
@@ -192,8 +192,8 @@ function formatPeriodLabel(place) {
 
   if (!hasStart && !hasEnd) return '期限なし';
   if (hasStart && hasEnd) return formatDateShort(place.startDate) + ' 〜 ' + formatDateShort(place.endDate);
-  if (hasStart) return formatDateShort(place.startDate) + ' から';
-  return formatDateShort(place.endDate) + ' まで';
+  if (hasStart) return formatDateShort(place.startDate) + ' 〜';
+  return '〜 ' + formatDateShort(place.endDate);
 }
 
 // 終了日が referenceDate から1ヶ月先までの間に含まれるかどうか（地図ピンの色分けに使用）
